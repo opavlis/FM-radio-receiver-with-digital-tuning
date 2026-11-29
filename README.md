@@ -48,6 +48,12 @@ A rotary encoder will adjust the FM module frequency, and pressing it will allow
 ### Potentiometer
 - also connected to Raspberry Pi Pico W, ADC values were monitored and then recalculated in [script](Test_codes/Testcode_potentiometer.py) to [show in volts](https://github.com/user-attachments/assets/616e78eb-3505-48d2-8ab4-cd8b1321fbca).
 
+## Testing radio prototype
+![Radio prototype](Images/Radio_prototype.jpeg)
+The radio prototype was wirred by individual components and tested. It was then tuned and tested.  
+Volume control worked without any issues; however, frequency tuning via the rotary encoder did not function correctly, due to the encoder reading timing. The display output was not in the correct format [(see video)](https://github.com/user-attachments/assets/3bbfe1c6-6959-4c00-ab18-f13ab3c12de9). These errors will be fixed in the next version.
+
+
 ## Concurrency plan
 + Encoder & buttons: poll/interrupt frequently with non-blocking timing (continuous)
 + Potentiometer: read periodically without blocking (every 20–50 ms)
