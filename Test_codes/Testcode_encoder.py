@@ -1,4 +1,4 @@
-
+#expected output is to write on a serial monitor if the encoder is twisted to right, left or if the encoder's button is pressed
 from machine import Pin
 from time import sleep_ms
 
