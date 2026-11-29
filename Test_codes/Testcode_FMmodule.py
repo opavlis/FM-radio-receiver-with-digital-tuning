@@ -1,3 +1,4 @@
+#expected output is to find fm radio module by raspberry pi and tuning radio by manualy writing the radio frequency (and choose volume)
 from machine import Pin, I2C
 import time
 import si4703
