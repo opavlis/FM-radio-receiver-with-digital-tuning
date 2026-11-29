@@ -1,3 +1,4 @@
+#expected output is to read potentiometer values by ADC converter and recalculate them to volts
 from machine import ADC
 from time import sleep
 
