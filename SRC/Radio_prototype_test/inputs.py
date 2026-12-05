@@ -1,4 +1,4 @@
-"""Vstupy: otocny enkoder, tlacitka, potenciometr."""
+"""Inputs: rotary encoder, buttons, potentiometer."""
 
 from machine import Pin, ADC
 from time import ticks_ms, ticks_diff
@@ -25,7 +25,7 @@ class Encoder:
         self._state = s
 
     def read(self):                                                                                              
-        """Vrati pocet kroku od posledniho cteni."""
+        """Returns the number of steps since the last reading."""
         if abs(self._delta) < 4:
             return 0
         steps = int(self._delta / 4)
@@ -34,21 +34,21 @@ class Encoder:
 
 
 class Button:
-    """Tlacitko spojene proti GND (aktivni v LOW)."""
+    """Button connected to GND (active LOW)."""
 
     def __init__(self, pin_num):
         self.pin = Pin(pin_num, Pin.IN, Pin.PULL_UP)
-        # pro pressed()
+        # for pressed()
         self._last_val = 1
         self._last_t = 0
-        # pro click()
+        # for click()
         self._c_val = 1
         self._c_t = 0
         self._c_down = 0
         self._c_long = False
 
     def pressed(self):
-        """True jen jednou pri kazdem stisku."""
+        """True only once per press."""
         now = ticks_ms()
         val = self.pin.value()
         if val != self._last_val and ticks_diff(now, self._last_t) > 50:
@@ -58,7 +58,7 @@ class Button:
         return False
 
     def click(self):
-        """None, 'short' (po pusteni) nebo 'long' (po LONG_PRESS_MS pri drzeni)."""
+        """None, 'short' (after release), or 'long' (after LONG_PRESS_MS while held)."""
         now = ticks_ms()
         val = self.pin.value()
         if val != self._c_val and ticks_diff(now, self._c_t) > 50:
@@ -82,8 +82,9 @@ class Potentiometer:
         self.adc = ADC(config.PIN_POT)
 
     def read_volume(self):
-        """Hlasitost 0..15."""
+        """Volume 0..15."""
         total = 0
         for _ in range(8):
             total += self.adc.read_u16()
         return min(15, (total >> 3) * 16 // 65536)
+        

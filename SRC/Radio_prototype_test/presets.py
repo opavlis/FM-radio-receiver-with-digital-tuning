@@ -1,4 +1,4 @@
-"""Seznam ulozenych stanic (predvoleb)."""
+"""List of saved stations (presets)."""
 
 import config
 
@@ -21,7 +21,7 @@ class Presets:
         return None
 
     def add(self, freq):                                                                 
-        """Vraci 'saved', 'exists' nebo 'full'."""
+        """Returns 'saved', 'exists', or 'full'."""
         if self.index_of(freq) is not None:
             return "exists"
         if len(self.freqs) >= config.MAX_PRESETS:                                        
@@ -38,7 +38,7 @@ class Presets:
         return True
 
     def next_from(self, freq):                                                                                                                                 
-        """Nejblizsi vyssi stanice (s prechodem na zacatek), nebo None."""
+        """Nearest higher station (wrapping around to the start), or None."""
         if not self.freqs:
             return None
         for f in self.freqs:
@@ -47,7 +47,7 @@ class Presets:
         return self.freqs[0]
 
     def prev_from(self, freq):                                                        
-        """Nejblizsi nizsi stanice (s prechodem na konec), nebo None."""
+        """Nearest lower station (wrapping around to the end), or None."""
         if not self.freqs:
             return None
         for f in reversed(self.freqs):
@@ -56,9 +56,10 @@ class Presets:
         return self.freqs[-1]
 
     def label(self, freq):                                                          
-        """Text typu 'P3/8', nebo 'P-/8' kdyz frekvence neni ulozena."""
+        """Text like 'P3/8', or 'P-/8' when the frequency is not saved."""
         i = self.index_of(freq)
         n = len(self.freqs)
         if i is None:
             return "P-/%d" % n
         return "P%d/%d" % (i + 1, n)
+        

@@ -1,11 +1,11 @@
-"""Ulozeni a nacteni stavu (posledni frekvence + predvolby)."""
+"""Saving and loading state (last frequency + presets)."""
 
 import json
 import config
 
 
 def load_state():
-    """Vraci (freq, seznam_predvoleb)."""
+    """Returns (freq, presets_list)."""
     freq = config.DEFAULT_FREQ
     presets = []
     try:
@@ -28,4 +28,4 @@ def save_state(freq, presets):
         with open(config.STATE_FILE, "w") as f:
             json.dump({"freq": freq, "presets": presets}, f)
     except Exception as e:
-        print("Ulozeni selhalo:", e)
+        print("Saving failed:", e)

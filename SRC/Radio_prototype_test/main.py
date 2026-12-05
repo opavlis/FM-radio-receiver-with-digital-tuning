@@ -1,12 +1,12 @@
 """
-FM radio - hlavni program (Raspberry Pi Pico W, Si4703, OLED SH1106).
+FM radio - main program (Raspberry Pi Pico W, Si4703, OLED SH1106).
 
-Ovladani:
-  potenciometr          - hlasitost
-  otaceni enkoderu      - ladeni po 0.1 MHz
-  stisk enkoderu        - ulozi aktualni stanici
-  dlouhy stisk enkoderu - smaze aktualni stanici z ulozenych
-  tlacitko 1 / 2        - predchozi / dalsi ulozena stanice
+Controls:
+  potentiometer         - volume
+  encoder rotation      - tuning in 0.1 MHz steps
+  encoder press         - saves current station
+  encoder long press    - deletes current station from saved
+  button 1 / 2          - previous / next saved station
 """
 
 from time import sleep_ms, ticks_ms, ticks_diff, ticks_add
@@ -19,17 +19,17 @@ from inputs import Encoder, Button, Potentiometer
 from presets import Presets
 
 SAVE_MESSAGES = {
-    "saved": "ULOZENO",
-    "exists": "UZ ULOZENO",
-    "full": "PLNO",
+    "saved": "SAVED",
+    "exists": "ALREADY SAVED",
+    "full": "FULL",
 }
 
 
 # ---------------------------------------------------------------------------
-# Pomocne funkce
+# Helper functions
 # ---------------------------------------------------------------------------
 def change_freq(freq, steps):
-    """Posune frekvenci o steps kroku, s prechodem pres okraje pasma."""
+    """Shifts the frequency by steps, wrapping around band edges."""
     freq = round(freq + steps * config.FREQ_STEP, 1)
     if freq > config.FREQ_MAX:
         freq = config.FREQ_MIN
@@ -39,16 +39,16 @@ def change_freq(freq, steps):
 
 
 def show_message(state, text):
-    """Zobrazi hlasku na displeji na MESSAGE_MS milisekund."""
+    """Displays a message on the screen for MESSAGE_MS milliseconds."""
     state["message"] = text
     state["message_until"] = ticks_add(ticks_ms(), config.MESSAGE_MS)
 
 
 # ---------------------------------------------------------------------------
-# Obsluha vstupu (kazda funkce vraci True, kdyz se neco zmenilo)
+# Input handling (each function returns True if something changed)
 # ---------------------------------------------------------------------------
 def handle_tuning(state, radio, encoder):
-    """Otaceni enkoderu -> ladeni frekvence."""
+    """Encoder rotation -> frequency tuning."""
     steps = encoder.read()
     if not steps:
         return False
@@ -58,7 +58,7 @@ def handle_tuning(state, radio, encoder):
 
 
 def handle_encoder_button(state, presets, enc_button):
-    """Stisk enkoderu -> ulozit stanici, dlouhy stisk -> smazat."""
+    """Encoder press -> save station, long press -> delete."""
     click = enc_button.click()
     if click is None:
         return False
@@ -70,15 +70,15 @@ def handle_encoder_button(state, presets, enc_button):
             storage.save_state(state["freq"], presets.freqs)
     else:  # "long"
         if presets.remove(state["freq"]):
-            show_message(state, "SMAZANO")
+            show_message(state, "DELETED")
             storage.save_state(state["freq"], presets.freqs)
         else:
-            show_message(state, "NENI ULOZENO")
+            show_message(state, "NOT SAVED)
     return True
 
 
 def handle_preset_button(state, radio, presets, button, forward):
-    """Tlacitko -> dalsi (forward=True) nebo predchozi ulozena stanice."""
+    """Button -> next (forward=True) or previous saved station."""
     if not button.pressed():
         return False
 
@@ -88,7 +88,7 @@ def handle_preset_button(state, radio, presets, button, forward):
         target = presets.prev_from(state["freq"])
 
     if target is None:
-        show_message(state, "ZADNE STANICE")
+        show_message(state, "NO STATIONS")
     else:
         state["freq"] = target
         radio.tune(target)
@@ -96,7 +96,7 @@ def handle_preset_button(state, radio, presets, button, forward):
 
 
 def handle_volume(radio, pot):
-    """Potenciometr -> hlasitost."""
+    """Potentiometer -> volume."""
     vol = pot.read_volume()
     if vol == radio.volume:
         return False
@@ -105,17 +105,17 @@ def handle_volume(radio, pot):
 
 
 # ---------------------------------------------------------------------------
-# Displej a ukladani
+# Display and saving
 # ---------------------------------------------------------------------------
 def expire_message(state, now):
-    """Po uplynuti casu hlasku smaze."""
+    """Clears the message after the timeout expires."""
     if state["message"] and ticks_diff(now, state["message_until"]) >= 0:
         state["message"] = None
         state["redraw"] = True
 
 
 def refresh_display(state, radio, display, presets, now):
-    """Prekresli displej pri zmene a jinak kazdych 500 ms (signal, stereo)."""
+    """Redraws the display on change and otherwise every 500 ms (signal, stereo)."""
     if state["redraw"] or ticks_diff(now, state["last_draw"]) > 500:
         rssi, stereo = radio.status()
         display.show(state["freq"], rssi, stereo, radio.volume,
@@ -125,17 +125,17 @@ def refresh_display(state, radio, display, presets, now):
 
 
 def autosave(state, presets, now):
-    """Frekvenci ulozi 3 s po posledni zmene (setri flash pamet)."""
+    """Saves the frequency 3 s after the last change (saves flash memory)."""
     if state["unsaved"] and ticks_diff(now, state["last_change"]) > config.SAVE_DELAY_MS:
         storage.save_state(state["freq"], presets.freqs)
         state["unsaved"] = False
 
 
 # ---------------------------------------------------------------------------
-# Hlavni program
+# Main program
 # ---------------------------------------------------------------------------
 def main():
-    # --- inicializace hardwaru ---
+    # --- hardware initialization ---
     display = Display()
     
 
@@ -146,14 +146,14 @@ def main():
     btn_next = Button(config.PIN_BTN2)
     pot = Potentiometer()
 
-    # --- nacteni ulozeneho stavu ---
+    # --- load saved state ---
     freq, saved = storage.load_state()
     presets = Presets(saved)
 
     radio.tune(freq)
     radio.set_volume(pot.read_volume())
 
-    # --- stav programu ---
+    # --- program state ---
     state = {
         "freq": freq,
         "message": None,
@@ -164,7 +164,7 @@ def main():
         "redraw": True,
     }
 
-    # --- hlavni smycka ---
+    # --- main loop ---
     while True:
         changed = False
 

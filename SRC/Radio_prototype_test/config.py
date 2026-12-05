@@ -1,4 +1,4 @@
-"""Konfigurace pinu a konstant radia."""
+"""Radio pin and constant configuration."""
 
 # OLED (I2C0)
 PIN_OLED_SDA = 4
@@ -12,28 +12,28 @@ PIN_FM_RST = 6
 PIN_FM_GPIO2 = 7
 FM_ADDR = 0x10          
 
-# Enkoder
+# Encoder
 PIN_ENC_CLK = 16
 PIN_ENC_DT = 17
 PIN_ENC_SW = 15
 
-# Potenciometr a tlacitka
+# Potentiometer and buttons
 PIN_POT = 26
 PIN_BTN1 = 11
 PIN_BTN2 = 12          
                 
 
-# Pasmo (Evropa)
+# Band (Europe)
 FREQ_MIN = 87.5
 FREQ_MAX = 108.0
 FREQ_STEP = 0.1
 DEFAULT_FREQ = 100.0
 
-# Predvolby (ulozene stanice)
+# Presets (saved stations)
 MAX_PRESETS = 8
 LONG_PRESS_MS = 1000 
 MESSAGE_MS = 1500  
 
-# Soubor se stavem (posledni frekvence + predvolby)
+# State file (last frequency + presets)
 STATE_FILE = "radio.json"
 SAVE_DELAY_MS = 3000

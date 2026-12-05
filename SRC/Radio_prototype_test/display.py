@@ -1,4 +1,4 @@
-"""Ovladani OLED displeje SH1106 128x64."""
+"""SH1106 128x64 OLED display control."""
 
 from machine import Pin, I2C
 import framebuf
@@ -12,15 +12,15 @@ class Display:
                   sda=Pin(config.PIN_OLED_SDA),
                   scl=Pin(config.PIN_OLED_SCL),
                   freq=400_000)
-        # knihovna: SH1106_I2C(i2c, width, height, addr)
+        # library: SH1106_I2C(i2c, width, height, addr)
         self.oled = sh1106.SH1106_I2C(i2c, 128, 64, config.OLED_ADDR)
         self.oled.sleep(False)
-        self.oled.contrast(207)          # stejny jas jako vychozi init knihovny
+        self.oled.contrast(207)          # same brightness as default library init
         self.oled.fill(0)
         self.oled.show()
 
     def _big_text(self, text, x, y, scale):
-        """Text zvetseny scale-krat."""
+        """Text enlarged by scale factor."""
         w = 8 * len(text)
         fb = framebuf.FrameBuffer(bytearray(w), w, 8, framebuf.MONO_VLSB)
         fb.text(text, 0, 0, 1)
@@ -31,24 +31,24 @@ class Display:
                                         scale, scale, 1)
 
     def clear(self):
-        """Smaze displej."""
+        """Clears the display."""
         self.oled.fill(0)
         self.oled.show()
 
     def logo(self):
-        """Zobrazi logo z knihovny."""
+        """Displays logo from the library."""
         self.oled.fill(0)
         self.oled.show_logo()
 
     def show(self, freq, rssi, stereo, volume, preset_label, message=None):
-        """Vykresli cely display."""
+        """Renders the entire display."""
         o = self.oled
         o.fill(0)
         o.text(preset_label, 0, 0)
-        o.text("MHz", 104, 0)                     # vpravo nahore, nic nepreleza
+        o.text("MHz", 104, 0)                     # top right, nothing overflows
 
         s = "%.1f" % freq
-        self._big_text(s, (128 - 24 * len(s)) // 2, 14, 3)   # vycentrovana frekvence
+        self._big_text(s, (128 - 24 * len(s)) // 2, 14, 3)   # centered frequency
 
         o.text("Sig", 0, 44)
         o.rect(26, 44, 60, 8, 1)
@@ -66,3 +66,4 @@ class Display:
                 o.rect(26, 55, 60, 8, 1)
                 o.fill_rect(27, 56, min(58, volume * 58 // 15), 6, 1)
         o.show()
+        
