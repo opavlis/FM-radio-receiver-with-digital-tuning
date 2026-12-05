@@ -50,9 +50,14 @@ A rotary encoder will adjust the FM module frequency, and pressing it will allow
 
 ## Testing radio prototype
 ![Radio prototype](Images/Radio_prototype.jpeg)
-The radio prototype was wirred by individual components and tested. It was then tuned and tested.[(codes)](Test_codes/Radio_prototype_test)
+The radio prototype was wirred by individual components and tested. It was then tuned and tested.[(codes)](SRC/Radio_prototype_test)
 Volume control worked without any issues; however, frequency tuning via the rotary encoder did not function correctly, due to the encoder reading timing. The display output was not in the correct format [(see video)](https://github.com/user-attachments/assets/3bbfe1c6-6959-4c00-ab18-f13ab3c12de9). These errors will be fixed in the next version.
 
+## Testing radio
+All of the bugs written in previous paragraph were fixed. RDS was implemented to display station name and song title. Whole code for radio (without [libraries](Libraries)) is [(here)](SRC/Radio_final).
+
+## Demonstration video
+https://github.com/user-attachments/assets/eeb28aaf-2654-4f55-891a-cf6c7f6049e0
 
 ## Concurrency plan
 + Encoder & buttons: poll/interrupt frequently with non-blocking timing (continuous)
