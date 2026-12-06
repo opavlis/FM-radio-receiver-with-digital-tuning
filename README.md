@@ -3,10 +3,10 @@
 ![Platform](https://img.shields.io/badge/Platform-Raspberry%20Pi%20Pico%20W-C51A4A?logo=raspberrypi&logoColor=red)
 
 This is a project for Digital Electronics 2 (BPC-DE2) on Brno University of Technology BUT FEEC.  
-The goal of this project is to make a fully functional FM radio based on Raspberry Pi Pico W.
+The goal of this project was to make a fully functional FM radio based on Raspberry Pi Pico W.
 
 ## Project functionality
-A rotary encoder will adjust the FM module frequency, and pressing it will allow you to save the selected frequency to memory. By pressing button 1 or 2, you can switch between the saved frequencies. A potentiometer will be used to control the radio's volume. Both the frequency and the volume will be displayed on an OLED screen. If possible, the name of the radio station or the currently playing song will also be shown.
+A rotary encoder adjusts the FM module frequency; pressing it saves the selected frequency to memory, while holding it down deletes the station from memory. By pressing button 1 or 2, you can switch between the saved frequencies. A potentiometer controls the radio's volume. Both the frequency and the volume are displayed on an OLED screen, and functional RDS also displays the name of the radio station or the currently playing song.
 
 ## Team members
 + **Martin Morávek** - *SW engineer + documentation* (Block schematic, rotary encoder, FM module and potentiometer testing, pinout)
@@ -64,9 +64,9 @@ https://github.com/user-attachments/assets/eeb28aaf-2654-4f55-891a-cf6c7f6049e0
 
 ## Concurrency plan
 + Encoder & buttons: poll/interrupt frequently with non-blocking timing (continuous)
-+ Potentiometer: read periodically without blocking (every 20–50 ms)
-+ FM module: update only on tuning/state change (on event)
-+ OLED display: refresh on fixed interval (every 50–100 ms)
++ Potentiometer: read periodically without blocking (every ~20 ms)
++ FM module: update only on tuning/state change (on event); RDS data polled periodically (every ~20 ms)
++ OLED display: refresh on fixed interval (every ~200 ms)
   
 ## Timing plan  
 | **Week**| **Plan** |
@@ -76,5 +76,10 @@ https://github.com/user-attachments/assets/eeb28aaf-2654-4f55-891a-cf6c7f6049e0
 | 3. | Wiring of the entire circuit and putting it into operation  |
 | 4. | Bug fixes, finishing documentation, making poster / short video  |
 | 5. | Demonstration and defense |
+
+  
+## Note
+For this project, generative AI was used ([Claude AI](https://claude.ai), [Google Gemini](https://gemini.google.com))  for consultation and assistance with writing the code. It was also used to create the [si4703](Libraries/si4703.py) library, as no suitable existing MicroPython library could be found.  
+
 
 
