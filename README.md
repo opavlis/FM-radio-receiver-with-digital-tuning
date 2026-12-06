@@ -1,4 +1,7 @@
 # FM radio receiver with digital tuning
+![MicroPython](https://img.shields.io/badge/MicroPython-1.24.0-2B2728?logo=micropython&logoColor=yellow)
+![Platform](https://img.shields.io/badge/Platform-Raspberry%20Pi%20Pico%20W-C51A4A?logo=raspberrypi&logoColor=red)
+
 This is a project for Digital Electronics 2 (BPC-DE2) on Brno University of Technology BUT FEEC.  
 The goal of this project is to make a fully functional FM radio based on Raspberry Pi Pico W.
 
