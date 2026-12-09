@@ -64,7 +64,7 @@ class Si4703:
 
     # ---------------- shared API ----------------
     def tune(self, freq):
-        """Naladi frekvenci v MHz."""
+        """Tune frequency in MHz."""
         self.clear_rds()
         chan = int(round((freq - config.FREQ_MIN) / config.FREQ_STEP))
         self._read_regs()
@@ -194,6 +194,6 @@ class Si4703:
         return changed
 
     def status(self):
-        """Vrati (rssi, stereo)."""
+        """Return (rssi, stereo)."""
         self._read_regs()
         return self.regs[0x0A] & 0x00FF, bool(self.regs[0x0A] & 0x0100)
