@@ -75,7 +75,7 @@ All of the bugs written in previous paragraph were fixed. RDS was implemented to
 https://github.com/user-attachments/assets/eeb28aaf-2654-4f55-891a-cf6c7f6049e0
 
 ## Poster
- <img src="Images/poster.png" alt="Poster" width="300">
+ <img src="Images/poster.png" alt="Poster" width="500">
 
 ## Timing plan / Concurrency plan
 + Encoder & buttons: poll/interrupt frequently with non-blocking timing (every ~20 ms)
