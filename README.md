@@ -8,6 +8,9 @@ The goal of this project was to make a fully functional FM radio based on Raspbe
 ## Project functionality
 A rotary encoder adjusts the FM module frequency; pressing it saves the selected frequency to memory, while holding it down deletes the station from memory. By pressing button 1 or 2, you can switch between the saved frequencies. A potentiometer controls the radio's volume. Both the frequency and the volume are displayed on an OLED screen, and functional RDS also displays the name of the radio station or the currently playing song.
 
+## Sphinx documentation
+will be added
+
 ## Team members
 + **Martin Morávek** - *SW engineer + documentation* (Block schematic, rotary encoder, FM module and potentiometer testing, pinout)
 + **Adrian Munteanu** - *SW engineer and design* (Wiring diagram, photos/videos shooting, pinout)
@@ -66,7 +69,7 @@ https://github.com/user-attachments/assets/eeb28aaf-2654-4f55-891a-cf6c7f6049e0
  <img src="Images/poster.png" alt="Poster" width="300">
 
 ## Timing plan / Concurrency plan
-+ Encoder & buttons: poll/interrupt frequently with non-blocking timing (on event)
++ Encoder & buttons: poll/interrupt frequently with non-blocking timing (every ~20 ms)
 + Potentiometer: read periodically without blocking (every ~20 ms)
 + FM module: update only on tuning/state change (on event); RDS data polled periodically (every ~20 ms)
 + OLED display: refresh on fixed interval (every ~200 ms)
