@@ -53,7 +53,7 @@ try:
         rssi, stereo = radio.status()
         print("Searched:", freq, "MHz, signal:", rssi, "stereo:", stereo)
 
-        # nekolik sekund cekani na RDS
+        # waiting few seconds for RDS
         end = time.ticks_add(time.ticks_ms(), 8000)
         while time.ticks_diff(end, time.ticks_ms()) > 0:
             radio.poll_rds()
