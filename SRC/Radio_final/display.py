@@ -1,4 +1,4 @@
-"""Ovladani OLED displeje SH1106 128x64."""
+"""Control of the SH1106 128x64 OLED display."""
 
 from machine import Pin, I2C
 from time import ticks_ms
