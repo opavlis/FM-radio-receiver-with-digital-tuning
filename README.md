@@ -15,6 +15,7 @@ Dependencies
 `sphinx-rtd-theme`
 Building Locally
 Install the required documentation packages:  
+``bash  
 `pip install -r docs/requirements.txt`
 
 ## Team members
