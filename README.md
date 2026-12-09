@@ -81,7 +81,7 @@ https://github.com/user-attachments/assets/eeb28aaf-2654-4f55-891a-cf6c7f6049e0
 + Encoder & buttons: poll/interrupt frequently with non-blocking timing (every ~20 ms)
 + Potentiometer: read periodically without blocking (every ~20 ms)
 + FM module: update only on tuning/state change (on event); RDS data polled periodically (every ~20 ms)
-+ OLED display: refresh on fixed interval (every ~200 ms)
++ OLED display: refresh on fixed interval (every ~200 ms / on event)
 
 ## Instruction manual
 1. Download all files from [(SRC)](SRC/Radio_final) and [Libraries](Libraries).
