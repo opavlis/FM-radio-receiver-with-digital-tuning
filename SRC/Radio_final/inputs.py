@@ -1,4 +1,4 @@
-"""inputs: enkoder, buttons, potenciometr."""
+"""inputs: encoder, buttons, potentiometer."""
 
 from machine import Pin, ADC
 from time import ticks_ms, ticks_diff
