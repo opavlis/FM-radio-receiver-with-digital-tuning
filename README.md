@@ -66,7 +66,7 @@ Install the required documentation packages:
  <img src="Images/Radio_prototype.jpeg" alt="Radio prototype" width="600">
  
 The radio prototype was wired by individual components. It was then tuned and tested.  
-Volume control worked without any issues; however, frequency tuning via the rotary encoder did not function correctly, due to the encoder reading timing. The display output was not in the correct format [(see video)](https://github.com/user-attachments/assets/3bbfe1c6-6959-4c00-ab18-f13ab3c12de9). These errors will be fixed in the next version.
+Volume control worked without any issues; however, frequency tuning via the rotary encoder did not function correctly, due to the encoder reading timing. The display output was not in the correct format [(see video)](https://github.com/user-attachments/assets/3bbfe1c6-6959-4c00-ab18-f13ab3c12de9). These errors were fixed in the next version.
 
 ## Testing radio
 All of the bugs written in previous paragraph were fixed. RDS was implemented to display station name and song title. Whole code for radio (without [libraries](Libraries)) is [(here)](SRC/Radio_final).
