@@ -29,11 +29,15 @@ SAVE_MESSAGES = {
 
 
 # ---------------------------------------------------------------------------
-# help function 
+# Helper functions 
 # ---------------------------------------------------------------------------
 def change_freq(freq, steps):
-    """move frequancy over edges ."""
+    """Change frequency and keep it within the FM band."""
+
+    # Calculate new frequency
     freq = round(freq + steps * config.FREQ_STEP, 1)
+
+    # Move to the opposite end of the FM band
     if freq > config.FREQ_MAX:
         freq = config.FREQ_MIN
     elif freq < config.FREQ_MIN:
@@ -42,7 +46,9 @@ def change_freq(freq, steps):
 
 
 def show_message(state, text):
-    
+  """Set a temporary message on the display."""
+
+    # Save message and its expiration time
     state["message"] = text
     state["message_until"] = ticks_add(ticks_ms(), config.MESSAGE_MS)
 
@@ -51,27 +57,36 @@ def show_message(state, text):
 # input setting
 # ---------------------------------------------------------------------------
 def handle_tuning(state, radio, encoder):
-    """rotating encoder -> setting frequancy."""
+    """Change frequency using the rotary encoder."""
     steps = encoder.read()
     if not steps:
         return False
+
+    # Calculate new frequency and tune the radio
     state["freq"] = change_freq(state["freq"], steps)
     radio.tune(state["freq"])
     return True
 
 
 def handle_encoder_button(state, presets, enc_button):
-    """encoder pressed-> station saved, long press -> delete ."""
+    """Save or delete a station using the encoder button."""
+
+    # Detect short or long button press
     click = enc_button.click()
     if click is None:
         return False
 
     if click == "short":
+
+        # Add current frequency to saved stations
         result = presets.add(state["freq"])
         show_message(state, SAVE_MESSAGES[result])
+
+        # Save stations to storage
         if result == "saved":
             storage.save_state(state["freq"], presets.freqs)
-    else:  # "long"
+    else:  # Long press
+        # Remove current frequency from saved stations
         if presets.remove(state["freq"]):
             show_message(state, "DELETED")
             storage.save_state(state["freq"], presets.freqs)
@@ -81,25 +96,29 @@ def handle_encoder_button(state, presets, enc_button):
 
 
 def handle_preset_button(state, radio, presets, button, forward):
-    """switching saved stations."""
+    """Switch between saved stations."""
+
+     # Check if the button was pressed
     if not button.pressed():
         return False
 
+    # Select next or previous saved station
     if forward:
         target = presets.next_from(state["freq"])
     else:
         target = presets.prev_from(state["freq"])
 
+    # Check if a saved station is available
     if target is None:
         show_message(state, "NO STATIONS")
-    else:
+    else:   # Tune the radio to the selected station
         state["freq"] = target
         radio.tune(target)
     return True
 
 
 def handle_volume(radio, pot):
-    """Potenciometr -> volume."""
+    """Control volume using the potentiometer."""
     vol = pot.read_volume()
     if vol == radio.volume:
         return False
@@ -111,16 +130,21 @@ def handle_volume(radio, pot):
 # Displey and saving 
 # ---------------------------------------------------------------------------
 def expire_message(state, now):
-    """deleting text after set time ."""
+    """Remove the temporary message after a set time."""
+
+    # Check if the message has expired
     if state["message"] and ticks_diff(now, state["message_until"]) >= 0:
         state["message"] = None
         state["redraw"] = True
 
 
 def refresh_display(state, radio, display, presets, now):
-    """overwritting display after 200ms ."""
+    """Refresh the display when needed or after 200 ms."""
     if state["redraw"] or ticks_diff(now, state["last_draw"]) > 200:
+      
+        # Read signal strength and stereo status
         rssi, stereo = radio.status()
+        # Display frequency, signal, volume, presets and RDS data
         display.show(state["freq"], rssi, stereo, radio.volume,
                      presets.label(state["freq"]), state["message"],
                      radio.ps, radio.rt)
@@ -129,7 +153,7 @@ def refresh_display(state, radio, display, presets, now):
 
 
 def autosave(state, presets, now):
-    """save frequancy after 3s from the last change ."""
+     """Automatically save the current state after a set delay."""
     if state["unsaved"] and ticks_diff(now, state["last_change"]) > config.SAVE_DELAY_MS:
         storage.save_state(state["freq"], presets.freqs)
         state["unsaved"] = False
@@ -149,14 +173,15 @@ def main():
     btn_next = Button(config.PIN_BTN2)
     pot = Potentiometer()
 
-    # --- loading saved state ---
+    # Load last frequency and saved stations from storage
     freq, saved = storage.load_state()
     presets = Presets(saved)
 
+    # Set initial frequency and volume
     radio.tune(freq)
     radio.set_volume(pot.read_volume())
 
-    
+    # Initialize program state
     state = {
         "freq": freq,
         "message": None,
@@ -167,7 +192,7 @@ def main():
         "redraw": True,
     }
 
-    # --- main loop---
+    # Main program loop
     try:
         while True:
             changed = False
