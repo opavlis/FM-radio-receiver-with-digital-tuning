@@ -62,7 +62,9 @@ Install the required documentation packages:
 - also connected to Raspberry Pi Pico W, ADC values were monitored and then recalculated in [script](Test_codes/Testcode_potentiometer.py) to [show in volts](https://github.com/user-attachments/assets/616e78eb-3505-48d2-8ab4-cd8b1321fbca).
 
 ## Testing radio prototype
+
  <img src="Images/Radio_prototype.jpeg" alt="Radio prototype" width="600">
+ 
 The radio prototype was wirred by individual components and tested. It was then tuned and tested.  
 Volume control worked without any issues; however, frequency tuning via the rotary encoder did not function correctly, due to the encoder reading timing. The display output was not in the correct format [(see video)](https://github.com/user-attachments/assets/3bbfe1c6-6959-4c00-ab18-f13ab3c12de9). These errors will be fixed in the next version.
 
