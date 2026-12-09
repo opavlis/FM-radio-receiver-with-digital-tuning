@@ -33,10 +33,10 @@ A rotary encoder adjusts the FM module frequency; pressing it saves the selected
 + **OLED display** - [sh1106](Libraries/sh1106.py), Pin, I2C
   
 ## Block diagram
-![Block diagram](Images/Block_schematic.png)
+<img src="Images/Block_schematic.png" alt="Block diagram" width="600">
 
 ## Wiring diagram
-![Wiring diagram](Images/Wirediagram.png)
+<img src="Images/Wirediagram.png" alt="Wiring diagram" width="800">
 
 ## Testing individual components
 ### OLED Graphic Display Module 
@@ -52,7 +52,7 @@ A rotary encoder adjusts the FM module frequency; pressing it saves the selected
 - also connected to Raspberry Pi Pico W, ADC values were monitored and then recalculated in [script](Test_codes/Testcode_potentiometer.py) to [show in volts](https://github.com/user-attachments/assets/616e78eb-3505-48d2-8ab4-cd8b1321fbca).
 
 ## Testing radio prototype
-![Radio prototype](Images/Radio_prototype.jpeg)
+ <img src="Images/Radio_prototype.jpeg" alt="Radio prototype" width="600">
 The radio prototype was wirred by individual components and tested. It was then tuned and tested.[(codes)](SRC/Radio_prototype_test)
 Volume control worked without any issues; however, frequency tuning via the rotary encoder did not function correctly, due to the encoder reading timing. The display output was not in the correct format [(see video)](https://github.com/user-attachments/assets/3bbfe1c6-6959-4c00-ab18-f13ab3c12de9). These errors will be fixed in the next version.
 
@@ -61,6 +61,9 @@ All of the bugs written in previous paragraph were fixed. RDS was implemented to
 
 ## Demonstration video
 https://github.com/user-attachments/assets/eeb28aaf-2654-4f55-891a-cf6c7f6049e0
+
+## Poster
+ <img src="Images/poster.png" alt="Poster" width="300">
 
 ## Timing plan / Concurrency plan
 + Encoder & buttons: poll/interrupt frequently with non-blocking timing (on event)
