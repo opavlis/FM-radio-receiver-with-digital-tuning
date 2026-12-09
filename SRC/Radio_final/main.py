@@ -127,7 +127,7 @@ def handle_volume(radio, pot):
 
 
 # ---------------------------------------------------------------------------
-# Displey and saving 
+# Display and saving 
 # ---------------------------------------------------------------------------
 def expire_message(state, now):
     """Remove the temporary message after a set time."""
