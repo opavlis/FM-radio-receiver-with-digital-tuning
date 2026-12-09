@@ -9,7 +9,13 @@ The goal of this project was to make a fully functional FM radio based on Raspbe
 A rotary encoder adjusts the FM module frequency; pressing it saves the selected frequency to memory, while holding it down deletes the station from memory. By pressing button 1 or 2, you can switch between the saved frequencies. A potentiometer controls the radio's volume. Both the frequency and the volume are displayed on an OLED screen, and functional RDS also displays the name of the radio station or the currently playing song.
 
 ## Sphinx documentation
-will be added
+The project uses Sphinx to generate API documentation from docstrings in `Libraries/`. Source files are located in the `docs/` directory (`conf.py`, `index.rst`).
+Dependencies
+`sphinx`
+`sphinx-rtd-theme`
+Building Locally
+Install the required documentation packages:  
+`pip install -r docs/requirements.txt`
 
 ## Team members
 + **Martin Morávek** - *SW engineer + documentation* (Block schematic, rotary encoder, FM module and potentiometer testing, pinout)
