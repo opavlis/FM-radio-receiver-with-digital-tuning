@@ -15,9 +15,9 @@ Dependencies
 `sphinx-rtd-theme`
 Building Locally
 Install the required documentation packages:  
-``bash  
+```bash  
 `pip install -r docs/requirements.txt`
-
+```  
 ## Team members
 + **Martin Morávek** - *SW engineer + documentation* (Block schematic, rotary encoder, FM module and potentiometer testing, pinout)
 + **Adrian Munteanu** - *SW engineer and design* (Wiring diagram, photos/videos shooting, pinout)
@@ -91,7 +91,50 @@ https://github.com/user-attachments/assets/eeb28aaf-2654-4f55-891a-cf6c7f6049e0
 5. Run the [(main.py)](SRC/Radio_final/main.py) code
 6. Controlling is described [here](#Project-functionality)
 
+## GitHub structure  
 
+```text
+├── Images/
+│   ├── Block_schematic.png
+│   ├── Displaytest.png
+│   ├── Displaytestphoto.jpeg
+│   ├── FMradiomodule.png
+│   ├── FMtest.png
+│   ├── FMtest_photo.jpeg
+│   ├── OLEDdisplay.png
+│   ├── Potentiometer.png
+│   ├── Prototype_error.mp4
+│   ├── RPi.png
+│   ├── Radio_prototype.jpeg
+│   ├── Rotaryencoder.png
+│   ├── Wirediagram.png
+│   ├── button.png
+│   └── poster.png
+├── LICENSE
+├── Libraries/
+│   ├── sh1106.py
+│   └── si4703.py
+├── README.md
+├── SRC/
+│   └── Radio_final/
+│       ├── config.py
+│       ├── display.py
+│       ├── inputs.py
+│       ├── main.py
+│       ├── presets.py
+│       └── storage.py
+├── Test_codes/
+│   ├── Testcode_FMmodule.py
+│   ├── Testcode_display.py
+│   ├── Testcode_encoder.py
+│   └── Testcode_potentiometer.py
+└── docs/
+    ├── Makefile
+    ├── conf.py
+    ├── index.rst
+    ├── make.bat
+    └── requirements.txt
+```
 ## Note
 For this project, generative AI was used ([Claude AI](https://claude.ai), [Google Gemini](https://gemini.google.com))  for consultation and assistance with writing the code. It was also used to create the [si4703](Libraries/si4703.py) library, as no suitable existing MicroPython library could be found.  
 
