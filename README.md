@@ -21,7 +21,7 @@ Install the required documentation packages:
 ## Team members
 + **Martin Morávek** - *SW engineer + documentation* (Block schematic, rotary encoder, FM module and potentiometer testing, pinout)
 + **Adrian Munteanu** - *SW engineer and design* (Wiring diagram, photos/videos shooting, pinout)
-+ **Antonín Navrkal** - *HW and SW engineer* (FM module and OLED display testing, pinout)
++ **Antonín Navrkal** - *HW and SW engineer* (FM module and OLED display testing, pinout, Sphinx)
 + **Ondřej Pavliš** - *HW and SW engineer + documentation* (GitHub repository, FM module testing, pinout)
 
 ## Components used and Pin/Bus plan
