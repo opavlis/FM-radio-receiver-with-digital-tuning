@@ -1,5 +1,5 @@
 # FM radio receiver with digital tuning
-![MicroPython](https://img.shields.io/badge/MicroPython-1.24.0-2B2728?logo=micropython&logoColor=yellow)
+![MicroPython](https://img.shields.io/badge/MicroPython-1.29.0-2B2728?logo=micropython&logoColor=yellow)
 ![Platform](https://img.shields.io/badge/Platform-Raspberry%20Pi%20Pico%20W-C51A4A?logo=raspberrypi&logoColor=red)
 
 This is a project for Digital Electronics 2 (BPC-DE2) on Brno University of Technology BUT FEEC.  
@@ -62,21 +62,11 @@ All of the bugs written in previous paragraph were fixed. RDS was implemented to
 ## Demonstration video
 https://github.com/user-attachments/assets/eeb28aaf-2654-4f55-891a-cf6c7f6049e0
 
-## Concurrency plan
-+ Encoder & buttons: poll/interrupt frequently with non-blocking timing (continuous)
+## Timing plan / Concurrency plan
++ Encoder & buttons: poll/interrupt frequently with non-blocking timing (on event)
 + Potentiometer: read periodically without blocking (every ~20 ms)
 + FM module: update only on tuning/state change (on event); RDS data polled periodically (every ~20 ms)
 + OLED display: refresh on fixed interval (every ~200 ms)
-  
-## Timing plan  
-| **Week**| **Plan** |
-|---|---|
-| 1. | Team members, creating GitHub repository, approval on Block diagram / pinout |
-| 2. | Testing modules / display, create complete wiring diagram  |
-| 3. | Wiring of the entire circuit and putting it into operation  |
-| 4. | Bug fixes, finishing documentation, making poster / short video  |
-| 5. | Demonstration and defense |
-
   
 ## Note
 For this project, generative AI was used ([Claude AI](https://claude.ai), [Google Gemini](https://gemini.google.com))  for consultation and assistance with writing the code. It was also used to create the [si4703](Libraries/si4703.py) library, as no suitable existing MicroPython library could be found.  
