@@ -2,14 +2,14 @@
 FM radio - main program(Raspberry Pi Pico W, Si4703, OLED SH1106).
 MicroPython version v.1.29.0
 
-Contrlo settings:
-  potenciometr          - volume
-  rotating encoderu      - rising or decreasing with step 0.1 MHz
-   encoder pressed        - saving actual station 
-  long press of  encoder - delete opened station from storage
-  button 1 / 2        - previous/new saved station  
+Control settings:
+  potentiometer          - volume
+  rotating encoder       - rising or decreasing with step 0.1 MHz
+  encoder pressed        - saving actual station 
+  long press of encoder  - delete opened station from storage
+  button 1 / 2           - previous/new saved station  
 
- RDS is displayed on display: song name and name of playing station(on set frequancy)
+ RDS is displayed on display: song name and name of playing station(on set frequency)
 """
 
 from time import sleep_ms, ticks_ms, ticks_diff, ticks_add
