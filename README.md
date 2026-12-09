@@ -65,7 +65,7 @@ Install the required documentation packages:
 
  <img src="Images/Radio_prototype.jpeg" alt="Radio prototype" width="600">
  
-The radio prototype was wirred by individual components and tested. It was then tuned and tested.  
+The radio prototype was wired by individual components and tested. It was then tuned and tested.  
 Volume control worked without any issues; however, frequency tuning via the rotary encoder did not function correctly, due to the encoder reading timing. The display output was not in the correct format [(see video)](https://github.com/user-attachments/assets/3bbfe1c6-6959-4c00-ab18-f13ab3c12de9). These errors will be fixed in the next version.
 
 ## Testing radio
@@ -82,7 +82,16 @@ https://github.com/user-attachments/assets/eeb28aaf-2654-4f55-891a-cf6c7f6049e0
 + Potentiometer: read periodically without blocking (every ~20 ms)
 + FM module: update only on tuning/state change (on event); RDS data polled periodically (every ~20 ms)
 + OLED display: refresh on fixed interval (every ~200 ms)
-  
+
+## Instruction manual
+1. Download all files from [(SRC)](SRC/Radio_final) and [Libraries](Libraries).
+2. Upload them on Raspberry Pi Pico W
+3. Wire the circuit based on the [wiring diagram](Images/Wirediagram.png).
+4. Connect headphones/speaker to headphone jack on si4703 module (it works as an antenna as well)
+5. Run the [(main.py)](SRC/Radio_final/main.py) code
+6. Controlling is described [here](#Project-functionality)
+
+
 ## Note
 For this project, generative AI was used ([Claude AI](https://claude.ai), [Google Gemini](https://gemini.google.com))  for consultation and assistance with writing the code. It was also used to create the [si4703](Libraries/si4703.py) library, as no suitable existing MicroPython library could be found.  
 
